@@ -1,0 +1,26 @@
+import cmath  # para manejar raíces cuadradas de números negativos
+
+def ecuacion_cuadratica(a, b, c):
+    """
+    Resuelve la ecuación cuadrática ax^2 + bx + c = 0
+    usando la fórmula general.
+    """
+    if a == 0:
+        return "No es una ecuación cuadrática (a ≠ 0)."
+    
+    # Discriminante
+    d = b**2 - 4*a*c
+    
+    # Fórmula general con cmath (funciona con raíces negativas también)
+    x1 = (-b + cmath.sqrt(d)) / (2*a)
+    x2 = (-b - cmath.sqrt(d)) / (2*a)
+    
+    return x1, x2
+
+# Ejemplo de uso
+a = float(input("Ingrese el valor de a: "))
+b = float(input("Ingrese el valor de b: "))
+c = float(input("Ingrese el valor de c: "))
+
+soluciones = ecuacion_cuadratica(a, b, c)
+print("Las soluciones son:", soluciones)
